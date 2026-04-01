@@ -1,0 +1,1 @@
+const https = require('https'); const urls = ['https://www.comprag.ru/img/01_index.png', 'https://www.comprag.ru/img/02_index.png', 'https://www.comprag.ru/img/03_index.png', 'https://www.comprag.ru/img/11_dacsseries.png', 'https://www.comprag.ru/pic/ARD-18_500.jpg']; urls.forEach(url => { https.get(url, (res) => { console.log(url, res.headers['content-length']); }); });

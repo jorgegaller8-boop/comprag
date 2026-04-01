@@ -1,0 +1,1 @@
+const https = require('https'); https.get('https://www.comprag.ru/air-production.php', (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => { const matches = data.match(/<img[^>]+src=["']([^"']+)["']/g); console.log(matches ? matches.map(m => m.match(/src=["']([^"']+)["']/)[1]) : 'No images found'); }); });
